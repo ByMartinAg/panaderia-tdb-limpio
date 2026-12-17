@@ -1,0 +1,180 @@
+/* Letra Figtree desde node_modules (sin internet), pesos 400 a 800 */
+@import '@fontsource/figtree/400.css';
+@import '@fontsource/figtree/500.css';
+@import '@fontsource/figtree/600.css';
+@import '@fontsource/figtree/700.css';
+@import '@fontsource/figtree/800.css';
+@import 'tailwindcss';
+@import './tema.css';
+
+/* Estilos base: usan solo las variables del tema */
+@layer base {
+  html {
+    font-family: var(--font-base);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 16 px en los campos evita que el celular haga zoom al escribir */
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Foco visible con teclado: rosa sobre fondos claros... */
+  :focus-visible {
+    outline: 3px solid var(--color-primario);
+    outline-offset: 2px;
+  }
+
+  /* ...y vainilla sobre chocolate (menú, login) */
+  .sobre-chocolate :focus-visible {
+    outline-color: var(--color-vainilla);
+  }
+}
+
+/* ---------- Tabla: en celular cada fila se ve como tarjeta ---------- */
+/* Solo en pantalla: al imprimir siempre sale como tabla */
+@media screen and (max-width: 639.98px) {
+  .tabla-adaptable thead {
+    display: none;
+  }
+
+  .tabla-adaptable,
+  .tabla-adaptable tbody,
+  .tabla-adaptable tr,
+  .tabla-adaptable td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla-adaptable tr {
+    padding: 0.5rem 0;
+  }
+
+  .tabla-adaptable td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    text-align: right;
+    padding: 0.375rem 1rem;
+  }
+
+  .tabla-adaptable td::before {
+    content: attr(data-titulo);
+    font-size: var(--text-etiqueta);
+    font-weight: 600;
+    color: var(--color-texto-suave);
+    text-align: left;
+  }
+}
+
+/* ---------- Impresión de tickets y reportes ---------- */
+
+/* Hoja oculta en pantalla: solo aparece al imprimir */
+@media screen {
+  .hoja-solo-impresion {
+    display: none !important;
+  }
+}
+
+@media print {
+  /* Reporte en hoja carta. El ticket cambia el tamaño con su propio
+     @page, que HojaImprimible pone justo antes de imprimir. */
+  @page {
+    size: letter;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+  }
+
+  /* Lo marcado con no-imprimir (menú, botones) no sale en papel */
+  .no-imprimir {
+    display: none !important;
+  }
+
+  /*
+    Si hay una hoja imprimible, solo sale ella:
+    1. Todo lo que no es la hoja ni la contiene se quita (display: none),
+       así no deja espacio en blanco ni páginas vacías.
+    2. Lo que contiene la hoja (página, panel o ventana) se vuelve un bloque
+       normal, sin posición fija, recortes ni alturas: así no se corta.
+  */
+  body:has(.hoja-imprimible) *:not(:has(.hoja-imprimible)):not(.hoja-imprimible):not(.hoja-imprimible *) {
+    display: none !important;
+  }
+
+  body:has(.hoja-imprimible) :has(.hoja-imprimible) {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  /* Si hay una ventana abierta con hoja (un ticket), se imprime solo esa */
+  body:has(.ventana .hoja-imprimible) .hoja-imprimible:not(.ventana .hoja-imprimible) {
+    display: none !important;
+  }
+
+  .hoja-imprimible {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    font-family: var(--font-base);
+    color: #000000;
+  }
+
+  /* Líneas finas pero visibles en papel (el borde de pantalla es muy claro) */
+  .hoja-imprimible,
+  .hoja-imprimible * {
+    border-color: #8c8c8c !important;
+  }
+
+  .hoja-imprimible .text-texto-suave {
+    color: #333333 !important;
+  }
+
+  .hoja-ticket {
+    width: 72mm !important;
+    font-size: 10pt;
+  }
+
+  .hoja-reporte {
+    font-size: 10.5pt;
+  }
+
+  .hoja-reporte table {
+    page-break-inside: auto;
+  }
+
+  .hoja-reporte tr {
+    page-break-inside: avoid;
+  }
+
+  .hoja-reporte thead {
+    display: table-header-group;
+  }
+}

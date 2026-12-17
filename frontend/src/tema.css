@@ -1,0 +1,83 @@
+/*
+  TEMA DE LA APLICACIÓN (único lugar con colores, letra, radios y medidas).
+  Los valores salen del diseño de Figma "Panaderia".
+
+  Tailwind crea una clase por cada variable:
+    --color-primario       -> bg-primario, text-primario, border-primario
+    --radius-boton         -> rounded-boton
+    --text-titulo          -> text-titulo
+    --spacing-tactil       -> min-h-tactil, min-w-tactil, h-tactil, w-tactil
+    --breakpoint-amplio    -> amplio:flex (desde 900 px)
+    --font-base            -> font-base
+
+  Las pantallas usan estas clases; no se escriben colores ni medidas sueltas.
+*/
+@theme {
+  /* ---------- Colores ---------- */
+  --color-fondo: #f5f3f5;          /* fondo de la aplicación */
+  --color-superficie: #ffffff;     /* tarjetas, tablas, paneles y ventanas */
+  --color-borde: #ded6d8;
+  --color-texto: #35211d;
+  --color-texto-suave: #75605a;
+  --color-primario: #b8275a;       /* rosa: botón principal y menú activo */
+  --color-primario-oscuro: #96204a; /* hover del primario */
+  --color-primario-texto: #ffffff; /* texto sobre el primario */
+  --color-exito: #1e7a4c;
+  --color-exito-fondo: #e2f3ea;
+  --color-error: #b5400b;
+  --color-error-fondo: #fdebe0;
+  --color-aviso: #35211d;
+  --color-aviso-fondo: #fff1c7;
+  --color-info: #35211d;
+  --color-info-fondo: #eadfdb;
+
+  /* Colores de concha */
+  --color-chocolate: #35211d;      /* menú, pestaña activa, fondo del login */
+  --color-rosa-claro: #fbe4ec;
+  --color-vainilla: #fff1c7;
+  --color-cacao: #eadfdb;
+
+  /* ---------- Letra (Figtree, instalada por npm: no se descarga de internet) ---------- */
+  --font-base: 'Figtree', system-ui, 'Segoe UI', Arial, sans-serif;
+
+  /* Tamaños de letra */
+  --text-menu: 0.75rem;            /* 12 px: nombre corto del menú lateral */
+  --text-etiqueta: 0.875rem;       /* 14 px: etiquetas de campo y encabezados de tabla */
+  --text-chico: 0.9375rem;         /* 15 px */
+  --text-cuerpo: 1rem;             /* 16 px: texto normal */
+  --text-grande: 1.0625rem;        /* 17 px */
+  --text-panel: 1.3125rem;         /* 21 px: título de panel y ventana */
+  --text-panel--line-height: 1.3;
+  --text-titulo: 1.5rem;           /* 24 px: título de pantalla (usar con font-extrabold) */
+  --text-titulo--line-height: 1.25;
+  --text-dato: 1.75rem;            /* 28 px: datos grandes */
+  --text-dato--line-height: 1.15;
+  --text-dato-grande: 2.125rem;    /* 34 px: total y monto del teclado */
+  --text-dato-grande--line-height: 1.1;
+  --text-marca: 2.5rem;            /* 40 px: nombre de la panadería en el login */
+  --text-marca--line-height: 1.1;
+
+  /* ---------- Radios ---------- */
+  --radius-boton: 9999px;          /* píldora: botones, pestañas y etiquetas */
+  --radius-campo: 14px;
+  --radius-mensaje: 16px;
+  --radius-menu: 18px;             /* opciones del menú */
+  --radius-tarjeta: 20px;          /* tarjetas y tablas */
+  --radius-panel: 24px;            /* panel lateral y ventanas */
+
+  /* ---------- Medidas ---------- */
+  --spacing-tactil: 3rem;          /* 48 px: mínimo de cualquier control (RNF-01) */
+  --spacing-tactil-grande: 3.5rem; /* 56 px: botón grande */
+  --spacing-campo: 3.125rem;       /* 50 px: alto de los campos */
+  --spacing-opcion-menu: 3.75rem;  /* 60 px: opciones del menú en celular */
+  --spacing-barra: 5.5rem;         /* 88 px: ancho de la barra lateral */
+  --spacing-barra-movil: 4rem;     /* 64 px: alto de la barra superior en celular */
+  --spacing-panel: 20.25rem;       /* 324 px: panel lateral */
+  --spacing-ventana: 27.5rem;      /* 440 px: ventanas */
+  --spacing-formulario: 25rem;     /* 400 px: formulario del login */
+  --spacing-vacio: 10.625rem;      /* 170 px: círculo del estado vacío */
+
+  /* ---------- Punto de corte propio ---------- */
+  /* Desde 900 px: barra lateral; abajo de 900 px: barra superior */
+  --breakpoint-amplio: 56.25rem;
+}

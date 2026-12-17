@@ -1,0 +1,19 @@
+# Secretos y configuración local
+.env
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node y compilados
+node_modules/
+dist/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
