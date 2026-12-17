@@ -90,13 +90,14 @@ El cierre se planeó para hacerse entre los dos desarrolladores:
 
 ## Objetivos específicos
 
-1. Registrar cada venta de mostrador desde una pantalla táctil o una computadora, con sus productos, cantidades, total y el empleado que la cobra.
-2. Controlar el efectivo por turno de caja, comparando el fondo final contra el efectivo esperado y dejando la diferencia a nombre del cajero.
-3. Registrar la producción de pan con los insumos que consume, y mantener la existencia de cada insumo con su historial de compras y ajustes.
-4. Cotejar diariamente el pan producido contra el vendido y el sobrante contado al cierre, para detectar faltantes.
-5. Registrar encargos pagados con una venta y autorizados por el administrador.
-6. Registrar qué empleado cobra, cancela, autoriza, entrega, hornea o captura cada operación.
-7. Generar comprobantes para el cliente y reportes imprimibles para el administrador.
+1. Diseñar la base de datos del sistema a partir de los requerimientos del negocio, pasando por el modelo conceptual, el modelo relacional y el modelo físico en Oracle.
+2. Registrar cada venta de mostrador desde una pantalla táctil o una computadora, con sus productos, cantidades, precios, total y el empleado que la cobró.
+3. Controlar el efectivo por turno de caja, comparando el dinero contado contra el esperado y registrando la diferencia a nombre del cajero.
+4. Registrar la producción de pan junto con los insumos consumidos y mantener la existencia de cada insumo con su historial de compras y ajustes.
+5. Cotejar diariamente, por producto, el pan producido contra el vendido y el contado al cierre, para detectar faltantes y medir el pan sobrante.
+6. Registrar encargos de productos del catálogo, autorizados por el administrador y cobrados completos al momento de pedirlos.
+7. Registrar qué empleado cobra o cancela cada venta, y quién autoriza, entrega o cancela cada encargo.
+8. Generar comprobantes para el cliente y reportes imprimibles para el administrador.
 
 ## Detalle de los módulos
 
