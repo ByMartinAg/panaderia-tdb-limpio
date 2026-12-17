@@ -14,20 +14,20 @@ Entrega: jueves 17 dic 2026. Meta: terminar el miércoles 16.
 ## Diseño de pantallas
 
 - **Diseño en Figma:** archivo «Panaderia». La página «Martin» tiene M1 a M4 y el acceso; la página «Fernando», F1 a F6. Cada módulo está en su sección, con sus vistas normales, vacías, de error y de celular.
-- Martin lleva el diseño. Los cambios se piden a él y se hacen primero en Figma.
+- Martin llevó el diseño.
 - **Estilo:** colores de concha (rosa, vainilla y chocolate), letra Figtree y dibujos de pan propios. Todo va dentro de la aplicación, sin internet. Un producto sin dibujo usa el de su categoría.
-- **Reportes:** el menú del administrador tiene una sola entrada con los 7 en pestañas. Las pestañas son un componente compartido; Martin programa sus 3 reportes y Fernando sus 4, cada quien en sus archivos.
+- **Reportes:** el menú del administrador tiene una sola entrada con los 7 en pestañas. Las pestañas son un componente compartido; los 3 reportes de caja quedaron a cargo de Martin y los 4 de administración a cargo de Fernando, cada uno en sus archivos.
 - **Encargos:** se registran en tres pasos: productos, datos con autorización y cobro. Nada se guarda hasta el último, y el servidor revisa otra vez la autorización.
 - **Ventas del turno:** se abre con un botón en la pantalla de cobro, en tablet y celular. De ahí salen el ticket y la cancelación.
 - Orden en que se diseñaron los modelos:
-  1. Cobro: define colores, letra, botones y tarjetas para todo lo demás.
-  2. Pantalla modelo de "lista con formulario": sirve para empleados, catálogo e insumos.
+  1. Cobro: definió colores, letra, botones y tarjetas para todo lo demás.
+  2. Pantalla modelo de "lista con formulario": sirvió para empleados, catálogo e insumos.
   3. Turno y corte de caja.
   4. Producción y conteo.
   5. Encargos.
-  6. Pantalla modelo de reporte y hoja imprimible: sirve para los 7 reportes y los comprobantes.
+  6. Pantalla modelo de reporte y hoja imprimible: sirvió para los 7 reportes y los comprobantes.
 - Cada diseño muestra también el estado vacío y un mensaje de error.
-- En código se usa Tailwind CSS con los colores y tamaños definidos en Figma.
+- En código se usó Tailwind CSS con los colores y tamaños definidos en Figma.
 
 ## Reparto de módulos
 
@@ -44,7 +44,7 @@ Entrega: jueves 17 dic 2026. Meta: terminar el miércoles 16.
 
 ### 1. Arranque
 
-Martin empieza sí o sí con el esqueleto y el diseño de pantallas, porque todo lo demás sale de ahí.
+El trabajo inició con el esqueleto y el diseño de pantallas, porque los demás módulos dependen de ellos.
 
 | Martin | Fernando, mientras tanto |
 | --- | --- |
@@ -53,7 +53,7 @@ Martin empieza sí o sí con el esqueleto y el diseño de pantallas, porque todo
 
 ### 2. Módulos
 
-Con el esqueleto en `main`, cada quien sigue su columna sin esperar al otro.
+Con el esqueleto en `main`, cada desarrollador siguió su columna sin esperar al otro.
 
 | Orden | Martin | Fernando |
 | --- | --- | --- |
@@ -64,13 +64,11 @@ Con el esqueleto en `main`, cada quien sigue su columna sin esperar al otro.
 | 5 |  | F5. Conteo de cierre |
 | 6 |  | F6. Reportes de administración |
 
-- **Orden obligatorio:** turno, ventas y encargos van en ese orden. Insumos va antes que producción.
-- **Orden libre:** los demás se pueden adelantar o cambiar de lugar sin problema.
-- El diseño de las pantallas que faltan avanza entre módulos, siempre una antes de que se necesite.
-- Si una pantalla aún no tiene diseño, se adelanta su servidor o se toma otro módulo libre.
-- Si alguien termina antes, toma un módulo sin empezar del otro y lo avisa. El primero para repartir es M4, porque Martin también lleva el diseño.
+- **Orden obligatorio:** turno, ventas y encargos debían hacerse en ese orden, e insumos antes que producción.
 
-### 3. Cierre, los dos juntos
+### 3. Cierre
+
+El cierre se planeó para hacerse entre los dos desarrolladores:
 
 1. Prueba completa y correcciones.
 2. Capturas que falten.
@@ -90,6 +88,16 @@ Con el esqueleto en `main`, cada quien sigue su columna sin esperar al otro.
 - Está en `main`, con su entrada en la bitácora.
 - Tiene capturas en `docs/capturas` para el documento.
 
+## Objetivos específicos
+
+1. Registrar cada venta de mostrador desde una pantalla táctil o una computadora, con sus productos, cantidades, total y el empleado que la cobra.
+2. Controlar el efectivo por turno de caja, comparando el fondo final contra el efectivo esperado y dejando la diferencia a nombre del cajero.
+3. Registrar la producción de pan con los insumos que consume, y mantener la existencia de cada insumo con su historial de compras y ajustes.
+4. Cotejar diariamente el pan producido contra el vendido y el sobrante contado al cierre, para detectar faltantes.
+5. Registrar encargos pagados con una venta y autorizados por el administrador.
+6. Registrar qué empleado cobra, cancela, autoriza, entrega, hornea o captura cada operación.
+7. Generar comprobantes para el cliente y reportes imprimibles para el administrador.
+
 ## Detalle de los módulos
 
 Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas completas (RN) están en [base.md](base.md).
@@ -99,7 +107,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>M0. Esqueleto, base de datos e inicio de sesión</strong></summary>
 
-**Casos de uso:** CU-01 · **Objetivo del reporte:** 1
+**Casos de uso:** CU-01 · **Objetivo específico:** 1
 
 **Debe tener**
 
@@ -122,7 +130,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>M1. Turno de caja y corte</strong></summary>
 
-**Casos de uso:** CU-04, CU-10 · **Reglas:** RN-01 a RN-05 · **Objetivo del reporte:** 3
+**Casos de uso:** CU-04, CU-10 · **Reglas:** RN-01 a RN-05 · **Objetivo específico:** 3
 
 **Debe tener**
 
@@ -146,7 +154,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>M2. Ventas de mostrador</strong></summary>
 
-**Casos de uso:** CU-05, CU-06 · **Reglas:** RN-02, RN-06 a RN-09, RN-22 · **Objetivos del reporte:** 2, 7 y 8 · **Necesita antes:** M1
+**Casos de uso:** CU-05, CU-06 · **Reglas:** RN-02, RN-06 a RN-09, RN-22 · **Objetivos específicos:** 2, 7 y 8 · **Necesita antes:** M1
 
 **Debe tener**
 
@@ -172,7 +180,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>M3. Encargos</strong></summary>
 
-**Casos de uso:** CU-07, CU-08, CU-09, CU-15 · **Reglas:** RN-02, RN-17 a RN-20 · **Objetivos del reporte:** 6, 7 y 8 · **Necesita antes:** M2, porque reutiliza el carrito y el cobro
+**Casos de uso:** CU-07, CU-08, CU-09, CU-15 · **Reglas:** RN-02, RN-17 a RN-20 · **Objetivos específicos:** 6, 7 y 8 · **Necesita antes:** M2, porque reutiliza el carrito y el cobro
 
 **Debe tener**
 
@@ -196,7 +204,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>M4. Reportes de caja</strong></summary>
 
-**Casos de uso:** CU-16 · **Objetivo del reporte:** 8 · **Necesita antes:** M1
+**Casos de uso:** CU-16 · **Objetivo específico:** 8 · **Necesita antes:** M1
 
 **Debe tener**
 
@@ -219,7 +227,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>F1. Empleados</strong></summary>
 
-**Casos de uso:** CU-02 · **Reglas:** RN-21 · **Objetivo del reporte:** 7
+**Casos de uso:** CU-02 · **Reglas:** RN-21 · **Objetivo específico:** 7
 
 **Debe tener**
 
@@ -241,7 +249,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>F2. Categorías y productos</strong></summary>
 
-**Casos de uso:** CU-03 · **Reglas:** RN-07, RN-21 · **Objetivo del reporte:** 2
+**Casos de uso:** CU-03 · **Reglas:** RN-07, RN-21 · **Objetivo específico:** 2
 
 **Debe tener**
 
@@ -262,7 +270,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>F3. Insumos y movimientos</strong></summary>
 
-**Casos de uso:** CU-11, CU-12 · **Reglas:** RN-12 a RN-14, RN-21 · **Objetivo del reporte:** 4
+**Casos de uso:** CU-11, CU-12 · **Reglas:** RN-12 a RN-14, RN-21 · **Objetivo específico:** 4
 
 **Debe tener**
 
@@ -284,7 +292,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>F4. Producción</strong></summary>
 
-**Casos de uso:** CU-13 · **Reglas:** RN-10 a RN-12, RN-15 · **Objetivo del reporte:** 4 · **Necesita antes:** F3
+**Casos de uso:** CU-13 · **Reglas:** RN-10 a RN-12, RN-15 · **Objetivo específico:** 4 · **Necesita antes:** F3
 
 **Debe tener**
 
@@ -306,7 +314,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>F5. Conteo de cierre</strong></summary>
 
-**Casos de uso:** CU-14 · **Reglas:** RN-16 · **Objetivo del reporte:** 5
+**Casos de uso:** CU-14 · **Reglas:** RN-16 · **Objetivo específico:** 5
 
 **Debe tener**
 
@@ -327,7 +335,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 <details>
 <summary><strong>F6. Reportes de administración</strong></summary>
 
-**Casos de uso:** CU-16 · **Objetivos del reporte:** 5 y 8 · **Necesita antes:** solo los datos de prueba
+**Casos de uso:** CU-16 · **Objetivos específicos:** 5 y 8 · **Necesita antes:** solo los datos de prueba
 
 **Debe tener**
 
@@ -349,7 +357,7 @@ Cada ficha dice qué debe tener el módulo y cómo se comprueba. Las reglas comp
 
 ## Prueba completa
 
-Los dos la hacen juntos, en una tablet o celular y con los datos recién cargados. Simula un día de trabajo:
+Se planeó hacerla entre los dos desarrolladores, en una tablet o celular y con los datos recién cargados, simulando un día de trabajo:
 
 - El administrador da de alta un producto y registra una compra de insumos.
 - El panadero registra una producción para mostrador.
@@ -361,4 +369,4 @@ Los dos la hacen juntos, en una tablet o celular y con los datos recién cargado
 - El administrador revisa los 7 reportes, y los números coinciden con lo que se hizo a mano en una hoja.
 - Se repite un caso de error por módulo y todos muestran su mensaje.
 
-Si algo falla, lo corrige el dueño del módulo en una rama `fix/nombre`.
+Se acordó que, si algo fallaba, lo corregiría el dueño del módulo en una rama `fix/nombre`.
